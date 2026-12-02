@@ -1,0 +1,115 @@
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-body text-body-16 tracking-body text-ink bg-white antialiased;
+  }
+
+  img {
+    @apply block h-auto max-w-full;
+  }
+
+  a {
+    @apply text-inherit no-underline transition-colors;
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for],
+  select {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-3;
+  }
+
+  h1,
+  h2,
+  h3,
+  .h1,
+  .h2,
+  .h3 {
+    @apply m-0 font-heading font-bold tracking-normal text-blue-1;
+  }
+
+  @supports (text-box: trim-both cap alphabetic) {
+    :is(h1, h2, h3, .h1, .h2, .h3):not(:has(button)) {
+      text-box: trim-both cap alphabetic;
+      padding-top: calc(0.5lh - 0.395em);
+      padding-bottom: calc(0.5lh - 0.305em);
+    }
+  }
+
+  @supports not (text-box: trim-both cap alphabetic) {
+    :is(h1, h2, h3, .h1, .h2, .h3):not(:has(button)) {
+      @apply relative -top-[0.133em];
+    }
+  }
+
+  h4,
+  h5,
+  h6,
+  .h4,
+  .h5,
+  .h6 {
+    @apply m-0 font-body font-bold tracking-normal text-blue-1;
+  }
+
+  h1,
+  .h1 {
+    @apply text-heading-64 max-1440:text-heading-52 max-1199:text-heading-44 max-768:text-heading-32;
+  }
+
+  h2,
+  .h2 {
+    @apply text-heading-48 max-1440:text-heading-40 max-1199:text-heading-36 max-768:text-heading-32;
+  }
+
+  h3,
+  .h3 {
+    @apply text-heading-32 max-1440:text-heading-28 max-768:text-heading-24;
+  }
+
+  h4,
+  .h4 {
+    @apply text-body-24 max-1440:text-body-22 max-768:text-body-20;
+  }
+
+  h5,
+  .h5 {
+    @apply text-body-20 max-1440:text-body-18 max-768:text-body-16-tight;
+  }
+
+  h6,
+  .h6 {
+    @apply text-body-16-tight;
+  }
+
+  p {
+    @apply m-0;
+  }
+
+  .e-content > * + *,
+  .rich-text > * + * {
+    @apply mt-24;
+  }
+
+  .e-content a,
+  .rich-text a {
+    @apply text-blue-1 underline underline-offset-2 hover:text-blue-3;
+  }
+
+  .e-content ul,
+  .rich-text ul {
+    @apply list-disc pl-24;
+  }
+
+  .e-content ol,
+  .rich-text ol {
+    @apply list-decimal pl-24;
+  }
+}

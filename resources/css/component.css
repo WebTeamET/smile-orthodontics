@@ -1,0 +1,137 @@
+@utility site-container {
+  @apply mx-auto w-full max-w-site px-100 max-1440:px-80 max-1199:px-60 max-768:px-24 min-[1700px]:px-0;
+}
+
+@utility container-nav {
+  @apply mx-auto w-full max-w-site px-80 max-1440:px-40 max-1199:px-28 min-[1700px]:px-0;
+}
+
+@utility container-footer {
+  @apply mx-auto w-full max-w-site px-40 max-1440:px-28 max-768:px-20 min-[1700px]:px-0;
+}
+
+@utility section-y {
+  @apply py-100 max-1199:py-80;
+}
+
+@layer components {
+  .section-title {
+    @apply capitalize max-768:normal-case;
+  }
+
+  .section-subtitle {
+    @apply flex items-stretch gap-10 font-body text-body-20 font-normal tracking-normal text-blue-1 uppercase max-1440:text-body-18 max-768:text-body-16 max-768:tracking-body;
+  }
+
+  .section-subtitle::before {
+    @apply w-3 shrink-0 bg-blue-3 content-[''];
+  }
+
+  .title-bar {
+    @apply block h-4 w-80 bg-blue-3;
+  }
+
+  /* Bulleted list (Figma "list"): 8px Blue 3 dot, 10px to the text, 10px between items. */
+  .bullet-list {
+    @apply m-0 flex list-none flex-col gap-10 p-0;
+  }
+
+  .bullet-list > li {
+    @apply relative pl-18;
+  }
+
+  .bullet-list > li::before {
+    @apply absolute top-8 left-0 size-8 rounded-full bg-blue-3 content-[''];
+  }
+
+  /* Numbered list (Figma iTero "lists"): bold Blue 3 "1." in a 20px column, 10px to the text. */
+  .number-list {
+    @apply m-0 flex list-none flex-col gap-10 p-0;
+    counter-reset: number-list;
+  }
+
+  .number-list > li {
+    @apply relative pl-30;
+    counter-increment: number-list;
+  }
+
+  .number-list > li::before {
+    @apply absolute top-0 left-0 font-bold text-blue-3;
+    content: counter(number-list) ".";
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-pill px-28 py-10 font-body text-body-16 font-bold tracking-body whitespace-nowrap uppercase transition-colors duration-300 max-1440:px-24 max-1440:text-body-14 max-1440:leading-24 max-768:px-28 max-768:text-body-16 max-576:whitespace-normal max-576:text-center;
+  }
+
+  .btn-primary {
+    @apply bg-blue-1 text-white hover:bg-blue-3;
+  }
+
+  .btn-light {
+    @apply bg-white text-blue-1 hover:bg-snow;
+  }
+
+  .btn-outline {
+    @apply border-2 border-blue-1 bg-transparent py-8 text-blue-1 hover:bg-blue-1 hover:text-white;
+  }
+
+  .slider-dots {
+    @apply flex items-center gap-20;
+  }
+
+  .slider-dot {
+    @apply block h-8 w-20 cursor-pointer rounded-[30px] border-2 border-white bg-white p-0 transition-[width,background-color] duration-300 max-768:h-6 max-768:w-14;
+  }
+
+  .slider-dot.is-active {
+    @apply w-50 bg-transparent max-768:w-30;
+  }
+
+  .slider-arrow {
+    @apply flex size-40 shrink-0 items-center justify-center rounded-full bg-blue-3 text-white transition-colors duration-300 hover:bg-blue-1 disabled:cursor-default disabled:opacity-50;
+  }
+
+  /* Every Swiper slider glides on with --ease-swipe when let go (Swiper's own default is `ease`). */
+  .swiper {
+    --swiper-wrapper-transition-timing-function: var(--ease-swipe);
+  }
+
+  .swiper.is-bleed {
+    @apply w-screen! max-w-none! overflow-hidden;
+    margin-inline: calc(50% - 50vw) !important;
+  }
+
+  .slider-arrows {
+    @apply flex justify-center gap-20;
+  }
+
+  .is-static .slider-arrows {
+    @apply hidden;
+  }
+
+  .slider-arrow--next .slider-arrow__icon {
+    @apply rotate-180;
+  }
+
+  .card {
+    @apply rounded-20 bg-snow p-20 max-768:rounded-10;
+  }
+}
+
+
+html.js-anim [data-fade-up]:not([data-fade-up="self"]) > *,
+html.js-anim [data-fade-up="self"] {
+  opacity: 0;
+}
+
+[data-fade-up="slides"].is-fade-pending > * {
+  opacity: 0;
+  translate: 0 50px;
+}
+
+[data-fade-up="slides"]:not(.is-fade-pending) > * {
+  transition:
+    opacity 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) var(--fade-delay, 0s),
+    translate 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) var(--fade-delay, 0s);
+}

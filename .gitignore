@@ -1,0 +1,12 @@
+/node_modules
+/vendor
+/public/*
+!/public/.gitkeep
+.env
+npm-debug.log
+dev-note.txt
+CLAUDE.md
+.DS_Store
+/resources/images
+screenshot.png
+/favicon

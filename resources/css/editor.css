@@ -1,0 +1,27 @@
+@import "tailwindcss" theme(static);
+@source "../views/";
+@source "../../app/";
+@source "../js/";
+
+@import "./common/theme.css";
+@import "./base.css";
+@import "./component.css";
+@import "./utilities.css";
+
+/* Content + image cards: no slider in the editor, so let narrow canvases wrap the cards. */
+.content-with-image-cards--editor .content-with-image-cards__list {
+  @apply flex-wrap gap-20 992:flex-nowrap 992:gap-28;
+}
+
+.content-with-image-cards--editor .content-with-image-cards__item {
+  @apply max-992:flex-none;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+  background-color: transparent !important;
+  color: var(--color-blue-1) !important;
+}
+
+.content-with-icon-list__icon svg {
+  @apply size-full;
+}

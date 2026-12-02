@@ -1,0 +1,103 @@
+@theme {
+  --spacing: 1px;
+
+  --breakpoint-1920: 1921px;
+  --breakpoint-1600: 1601px;
+  --breakpoint-1512: 1513px;
+  --breakpoint-1440: 1441px;
+  --breakpoint-1366: 1367px;
+  --breakpoint-1199: 1200px;
+  --breakpoint-1024: 1025px;
+  --breakpoint-1023: 1024px;
+  --breakpoint-992: 993px;
+  --breakpoint-768: 769px;
+  --breakpoint-640: 641px;
+  --breakpoint-576: 577px;
+  --breakpoint-425: 426px;
+  --breakpoint-375: 376px;
+
+  --font-*: initial;
+  --font-heading: "forma-djr-deck", "Open Sans", system-ui, sans-serif;
+  --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-body);
+
+  --color-*: initial;
+  --color-blue-1: #004f87;
+  --color-blue-3: #0099c4;
+  --color-snow: #e8f1f8;
+  --color-ink: #2f2f2f;
+  --color-light-grey: #e0e0e0; 
+  --color-error: #c4281c; 
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+
+  --text-*: initial;
+  --text-heading-64: 64px;
+  --text-heading-64--line-height: 77px;
+  --text-heading-52: 52px;
+  --text-heading-52--line-height: 62px;
+  --text-heading-48: 48px;
+  --text-heading-48--line-height: 58px;
+  --text-heading-44: 44px;
+  --text-heading-44--line-height: 53px;
+  --text-heading-40: 40px;
+  --text-heading-40--line-height: 48px;
+  --text-heading-36: 36px;
+  --text-heading-36--line-height: 43px;
+  --text-heading-32: 32px;
+  --text-heading-32--line-height: 38px;
+  --text-heading-28: 28px;
+  --text-heading-28--line-height: 34px;
+  --text-heading-24: 24px;
+  --text-heading-24--line-height: 29px;
+  --text-heading-20: 20px;
+  --text-heading-20--line-height: 24px;
+  --text-heading-18: 18px;
+  --text-heading-18--line-height: 22px;
+  --text-heading-16: 16px;
+  --text-heading-16--line-height: 19px;
+  --text-heading-12: 12px;
+  --text-heading-12--line-height: 14px;
+
+  --text-body-32: 32px;
+  --text-body-32--line-height: 44px;
+  --text-body-26: 26px;
+  --text-body-26--line-height: 35px;
+  --text-body-24: 24px;
+  --text-body-24--line-height: 33px;
+  --text-body-22: 22px;
+  --text-body-22--line-height: 30px;
+  --text-body-20: 20px;
+  --text-body-20--line-height: 27px;
+  --text-body-18: 18px;
+  --text-body-18--line-height: 25px;
+  --text-body-16: 16px;
+  --text-body-16--line-height: 24px;
+  --text-body-16-tight: 16px;
+  --text-body-16-tight--line-height: 22px;
+  --text-body-14: 14px;
+  --text-body-14--line-height: 22px;
+  --text-body-12: 12px;
+  --text-body-12--line-height: 16px;
+
+  --tracking-body: 0.02em;
+
+  --radius-8: 8px; 
+  --radius-10: 10px;
+  --radius-18: 18px; 
+  --radius-20: 20px;
+  --radius-22: 22px;
+  --radius-pill: 60px;
+  --radius-section: 100px;
+  --shadow-card: 0 4px 4px 0 rgb(0 0 0 / 0.1);
+  --shadow-soft: 0 4px 40px 0 rgb(0 0 0 / 0.1);
+  --container-site: 1512px;
+  --container-content: 1312px;
+
+  /* Sliders after a swipe (client QA 2026-11-30, "lateral scrolls … not smooth on mobile"): starts at
+     about the finger's speed and slows down, instead of `ease`, which nearly stops when the finger lifts. */
+  --ease-swipe: cubic-bezier(0.25, 1, 0.5, 1);
+}

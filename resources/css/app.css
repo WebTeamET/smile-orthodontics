@@ -1,0 +1,10 @@
+@import "tailwindcss" theme(static);
+@source "../../app/**/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@import "./common/theme.css";
+@import "./base.css";
+@import "./component.css";
+@import "./layout.css";
+@import "./utilities.css";
